@@ -679,22 +679,20 @@
   background: var(--accent);
 }
 
-/* ===== Video Carousel (Apple TV+ style) ===== */
+/* ===== Video Carousel ===== */
+.gallery {
+  max-width: 1060px;
+  margin: auto;
+  position: relative;
+  padding-inline: 60px;
+}
+
 .carousel {
   display: flex;
-  gap: 1.5rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-top: 0.5rem;
-  padding-bottom: 1.5rem;
-  /* 첫/마지막 카드도 화면 중앙에 오도록 좌우 여백을 카드 양옆 peek 만큼 확보 */
-  padding-left: max(1.5rem, calc((100% - 940px) / 2));
-  padding-right: max(1.5rem, calc((100% - 940px) / 2));
-  /* 좌우 화살표가 카드 트랙 바깥에 놓이도록 트랙 양옆 공간 확보 */
-  margin: 0 60px;
 }
 
 .carousel::-webkit-scrollbar {
@@ -702,48 +700,149 @@
 }
 
 .carouselItem {
-  flex: 0 0 auto;
-  width: min(82%, 940px);
+  flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: center;
+  text-align: center;
+}
+
+.carouselItem h4 {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--primary);
+  word-break: keep-all;
+}
+
+.gallery button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
   cursor: pointer;
+}
+
+.gallery button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.videoFrame,
+.videoPreview,
+.videoPreview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+}
+
+.videoPreview {
+  position: relative;
+}
+
+.videoPreview img {
+  height: auto;
+  object-fit: cover;
+}
+
+.videoPreview svg {
+  position: absolute;
+  width: clamp(3rem, 8vw, 4.5rem);
+  height: auto;
+  padding: 0.8rem;
+  color: white;
+  background: rgb(220 38 38 / 92%);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+.galleryControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.5rem;
 }
 
 .carouselArrow {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 5;
-  width: 52px;
-  height: 52px;
+  top: calc(50% - 4.5rem);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: #1a1a1a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.carouselArrow:hover {
-  background: rgba(0, 0, 0, 0.06);
-  color: #000;
-  transform: translateY(-50%) scale(1.05);
+.carouselArrow:first-child { left: 0; }
+.carouselArrow:last-child { right: 0; }
+
+.gallery .carouselArrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.gallery .carouselArrow:enabled:hover {
+  background: var(--border);
+}
+
+.galleryDot {
+  width: 30px;
+  height: 44px;
+}
+
+.galleryDot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 1rem;
+  background: #8491a3;
+}
+
+.galleryDot[aria-current]::before {
+  width: 24px;
+  background: var(--primary);
+}
+
+.videoDialog {
+  width: min(94vw, 960px);
+  margin: auto;
+  border: none;
+  border-radius: 12px;
+}
+
+.videoDialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+html:has(.videoDialog[open]) {
+  overflow: hidden;
+}
+
+.videoDialog > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.videoDialog button {
+  min-width: 44px;
+  height: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (max-width: 768px) {
-  .carousel {
-    margin: 0;
+  .gallery {
+    padding-inline: 0;
   }
-  .carouselItem {
-    width: 90%;
-  }
+
   .carouselArrow {
-    display: none;
+    position: static;
   }
 }
-
 /* ===== Career Section (강사 소개 · 다크 톤) ===== */
 .careerSection {
   background: #0f172a;

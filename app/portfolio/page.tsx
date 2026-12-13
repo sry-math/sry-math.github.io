@@ -6,10 +6,12 @@ import { VideoGallery } from "@/components/VideoGallery";
 
 const VIDEOS_OJT = [
     { videoId: "rmo2le2L_3Y", title: "2027 겨울학기 1학기 OT" },
-    { videoId: "kz6Tnw5tqCU", title: "2026 여름학기 2학기 OT" },
 ];
 
 const VIDEOS_REGULAR = [
+    { videoId: "4jP4ItiPjDc", title: "고1 1학기 설명" },
+    { videoId: "jucEqKBMB98", title: "고2 1학기 설명" },
+    { videoId: "CtAjYubEXC0", title: "고3 설명회" },
     { videoId: "EW2qQEo7zHk", title: "2026년 고1 2학기" },
     { videoId: "YeeWhmQEsnI", title: "2026년 고2 2학기" },
     { videoId: "T9BUoVroVN8", title: "2026년 고3 2학기" },
