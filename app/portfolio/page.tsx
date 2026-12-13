@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { VideoGallery } from "@/components/VideoGallery";
 
 const VIDEOS_OJT = [
+    { videoId: "rmo2le2L_3Y", title: "2027 겨울학기 1학기 OT" },
     { videoId: "kz6Tnw5tqCU", title: "2026 여름학기 2학기 OT" },
 ];
 
@@ -15,6 +16,7 @@ const VIDEOS_REGULAR = [
 ];
 
 const VIDEOS_SPECIAL = [
+    { videoId: "wjnxRH1ZGKk", title: "미적분2 수업영상" },
     { videoId: "51f4zeJLCas", title: "대수 특강" },
     { videoId: "mA7W2xXGctw", title: "미적분1 특강" },
     { videoId: "eBFgn3dnjek", title: "기하 특강" },
@@ -157,7 +159,7 @@ export default function PortfolioPage() {
                         <Card key={idx} title={`testimonial-${idx}`}>
                             <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                                 <h3 className={styles.cardTitle} style={{ fontSize: '1.2rem', color: 'var(--accent)', marginBottom: '1.5rem', lineHeight: '1.4' }}>
-                                    "{testi.title}"
+                                    &quot;{testi.title}&quot;
                                 </h3>
                                 <p
                                     className={styles.cardDesc}

@@ -1,4 +1,3 @@
-import styles from "./page.module.css";
 import { Section } from "@/components/Section";
 import { ContactSection } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
@@ -38,8 +37,8 @@ export default function Home() {
           <Section title="수업 미리보기">
             <div style={{ maxWidth: '800px', margin: '0 auto' }}>
               <YouTubeVideo
-                videoId="kz6Tnw5tqCU"
-                title="2026 여름학기 2학기 OT"
+                videoId="rmo2le2L_3Y"
+                title="2027 겨울학기 1학기 OT"
               />
             </div>
           </Section>
@@ -60,7 +59,7 @@ export default function Home() {
 
         {/* Schedule Section */}
         <ScrollReveal>
-          <Section title="현재 수업 시간표">
+          <Section title="겨울학기 수업 시간표">
             <ScheduleTable />
           </Section>
         </ScrollReveal>
