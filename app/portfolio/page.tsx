@@ -4,20 +4,28 @@ import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { VideoGallery } from "@/components/VideoGallery";
 
-const VIDEOS_OJT = [
-    { videoId: "rmo2le2L_3Y", title: "2027 겨울학기 1학기 OT" },
+const orientation = { videoId: "rmo2le2L_3Y", title: "2027 겨울학기 1학기 OT" };
+
+const semesters = [
+    {
+        term: "2027년 1학기",
+        videos: [
+            { videoId: "4jP4ItiPjDc", title: "고1 1학기 설명" },
+            { videoId: "jucEqKBMB98", title: "고2 1학기 설명" },
+            { videoId: "CtAjYubEXC0", title: "고3 설명회" },
+        ],
+    },
+    {
+        term: "2026년 2학기",
+        videos: [
+            { videoId: "EW2qQEo7zHk", title: "2026년 고1 2학기" },
+            { videoId: "YeeWhmQEsnI", title: "2026년 고2 2학기" },
+            { videoId: "T9BUoVroVN8", title: "2026년 고3 2학기" },
+        ],
+    },
 ];
 
-const VIDEOS_REGULAR = [
-    { videoId: "4jP4ItiPjDc", title: "고1 1학기 설명" },
-    { videoId: "jucEqKBMB98", title: "고2 1학기 설명" },
-    { videoId: "CtAjYubEXC0", title: "고3 설명회" },
-    { videoId: "EW2qQEo7zHk", title: "2026년 고1 2학기" },
-    { videoId: "YeeWhmQEsnI", title: "2026년 고2 2학기" },
-    { videoId: "T9BUoVroVN8", title: "2026년 고3 2학기" },
-];
-
-const VIDEOS_SPECIAL = [
+const special = [
     { videoId: "wjnxRH1ZGKk", title: "미적분2 수업영상" },
     { videoId: "51f4zeJLCas", title: "대수 특강" },
     { videoId: "mA7W2xXGctw", title: "미적분1 특강" },
@@ -126,31 +134,8 @@ const TESTIMONIALS = [
 export default function PortfolioPage() {
     return (
         <div className="container">
-            <section className={styles.hero} style={{ minHeight: '50vh' }}>
-                <h1 className={styles.title}>성락윤T 수업 포트폴리오</h1>
-                <p className={styles.subtitle}>
-                    제 수업 소개 영상입니다. 해당 페이지 및 유튜브에서 직접 보실 수 있습니다.
-                </p>
-            </section>
-
-            <Section title="고등부 수업 영상">
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4.5rem' }}>
-                    <div>
-                        <h3 className={styles.videoGroupTitle}>OT</h3>
-                        <VideoGallery videos={VIDEOS_OJT} />
-                    </div>
-                    <div>
-                        <h3 className={styles.videoGroupTitle}>정규</h3>
-                        <VideoGallery videos={VIDEOS_REGULAR} />
-                    </div>
-                    <div>
-                        <h3 className={styles.videoGroupTitle}>특강</h3>
-                        <VideoGallery videos={VIDEOS_SPECIAL} />
-                    </div>
-                </div>
-            </Section>
-
-
+            <h1 className={styles.portfolioTitle}>성락윤T 수업 포트폴리오</h1>
+            <VideoGallery orientation={orientation} semesters={semesters} special={special} />
 
             <Section title="생생한 수강 후기" background="alt">
                 <p style={{ textAlign: "center", marginBottom: "3rem", color: "var(--secondary)", fontSize: "1.1rem" }}>
@@ -176,29 +161,6 @@ export default function PortfolioPage() {
                     ))}
                 </div>
             </Section>
-
-            {/* <Section title="고등부 특강 수업 영상" background="alt">
-                <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-                    <Card title="Special Lecture" className="!p-0 overflow-hidden">
-                        <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
-                            <iframe
-                                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-                                src="https://www.youtube.com/embed/r0sUTFws8No"
-                                title="미적분 1 기본 + 심화 특강"
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            ></iframe>
-                        </div>
-                        <div style={{ padding: '1.5rem' }}>
-                            <h3 className={styles.cardTitle}>미적분 1 기본 + 심화 특강</h3>
-                            <p className={styles.cardDesc}>
-                                정의 → 그래프 → 문제 적용을 한 흐름으로 설명합니다.
-                            </p>
-                        </div>
-                    </Card>
-                </div>
-            </Section> */}
 
             <Section>
                 <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto" }}>

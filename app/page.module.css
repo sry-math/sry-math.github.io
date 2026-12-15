@@ -654,158 +654,181 @@
   }
 }
 
-.videoGroupTitle {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 1.75rem;
-  position: relative;
-  display: inline-block;
-  left: 50%;
-  transform: translateX(-50%);
-  padding-bottom: 0.5rem;
-}
-
-.videoGroupTitle::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-/* ===== Video Carousel ===== */
-.gallery {
-  max-width: 1060px;
-  margin: auto;
-  position: relative;
-  padding-inline: 60px;
-}
-
-.carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.carousel::-webkit-scrollbar {
-  display: none;
-}
-
-.carouselItem {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: center;
-  text-align: center;
-}
-
-.carouselItem h4 {
-  margin-top: 1rem;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+/* ===== Portfolio videos ===== */
+.portfolioTitle {
+  margin: clamp(2rem, 5vw, 4rem) 0 1.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.75rem);
+  letter-spacing: -0.045em;
   color: var(--primary);
   word-break: keep-all;
 }
 
-.gallery button {
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: transparent;
+.gallery {
   color: var(--primary);
+  word-break: keep-all;
+  margin-bottom: 5rem;
+}
+
+.gallery button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+  text-align: left;
 }
 
 .gallery button:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: -3px;
+  outline-offset: 4px;
 }
 
-.videoFrame,
-.videoPreview,
-.videoPreview img {
-  display: block;
+.gallery .orientation {
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  align-items: center;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #eff5ff;
+}
+
+.orientationInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.orientationInfo > span:first-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.orientationInfo strong {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+}
+
+.orientationInfo > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 0.6rem;
+  font-weight: 700;
+}
+
+.gallery section {
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.gallery h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.gallery h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.75rem 0 1rem;
+  color: var(--accent);
+  font-size: 1.125rem;
+}
+
+.gallery h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.videoGrid,
+.specialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.specialGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.videoCard strong {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.4;
 }
 
 .videoPreview {
   position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--primary);
+}
+
+.videoCard .videoPreview {
+  border-radius: 0.75rem;
 }
 
 .videoPreview img {
-  height: auto;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
 .videoPreview svg {
-  position: absolute;
-  width: clamp(3rem, 8vw, 4.5rem);
+  position: relative;
+  width: clamp(2rem, 16%, 3rem);
   height: auto;
-  padding: 0.8rem;
+  padding: 0.55rem;
+  border-radius: 50%;
   color: white;
-  background: rgb(220 38 38 / 92%);
-  border-radius: 50%;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  background: rgb(15 23 42 / 84%);
 }
 
-.galleryControls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 0.5rem;
+.orientation .videoPreview svg {
+  width: clamp(3rem, 12%, 4.5rem);
+  padding: 0.95rem;
 }
 
-.carouselArrow {
-  position: absolute;
-  top: calc(50% - 4.5rem);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+@media (hover: hover) {
+  .gallery button:hover .videoPreview svg {
+    background: var(--accent);
+  }
 }
 
-.carouselArrow:first-child { left: 0; }
-.carouselArrow:last-child { right: 0; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .videoPreview img {
+    transition: transform 200ms ease-out;
+  }
 
-.gallery .carouselArrow:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.gallery .carouselArrow:enabled:hover {
-  background: var(--border);
-}
-
-.galleryDot {
-  width: 30px;
-  height: 44px;
-}
-
-.galleryDot::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 1rem;
-  background: #8491a3;
-}
-
-.galleryDot[aria-current]::before {
-  width: 24px;
-  background: var(--primary);
+  .gallery button:hover .videoPreview img {
+    transform: scale(1.035);
+  }
 }
 
 .videoDialog {
-  width: min(94vw, 960px);
+  width: min(94vw, 960px, 160dvh - 7rem);
+  max-width: none;
   margin: auto;
   border: none;
   border-radius: 12px;
+  color: var(--primary);
 }
 
 .videoDialog::backdrop {
@@ -824,23 +847,33 @@ html:has(.videoDialog[open]) {
 }
 
 .videoDialog button {
+  display: grid;
+  place-items: center;
   min-width: 44px;
   height: 44px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .carousel {
-    scroll-behavior: smooth;
-  }
+.videoDialog iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
 }
 
 @media (max-width: 768px) {
-  .gallery {
-    padding-inline: 0;
+  .gallery .orientation {
+    grid-template-columns: 1fr;
   }
 
-  .carouselArrow {
-    position: static;
+  .orientationInfo {
+    gap: 0.65rem;
+    padding: 1.25rem;
+  }
+
+  .videoGrid,
+  .specialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.875rem;
   }
 }
 /* ===== Career Section (강사 소개 · 다크 톤) ===== */
